@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self'; img-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#1d5a50">
+<title>Миттєві фото: рамки для цілої пачки знімків</title>
+<meta name="description" content="Рамки миттєвого фото, кольорокорекція та підписи для багатьох знімків одразу. Фото не залишають ваш пристрій.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='2' width='24' height='28' rx='2' fill='%23fff' stroke='%231d5a50' stroke-width='2'/%3E%3Crect x='8' y='6' width='16' height='15' fill='%23e0602f'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Caveat";font-weight:500;font-display:swap;src:url(fonts/caveat-cyrillic-500-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Caveat";font-weight:500;font-display:swap;src:url(fonts/caveat-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Marck Script";font-weight:400;font-display:swap;src:url(fonts/marck-script-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Marck Script";font-weight:400;font-display:swap;src:url(fonts/marck-script-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"PT Mono";font-weight:400;font-display:swap;src:url(fonts/pt-mono-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"PT Mono";font-weight:400;font-display:swap;src:url(fonts/pt-mono-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Comfortaa";font-weight:500;font-display:swap;src:url(fonts/comfortaa-cyrillic-500-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Comfortaa";font-weight:500;font-display:swap;src:url(fonts/comfortaa-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Golos Text";font-weight:400;font-display:swap;src:url(fonts/golos-text-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Golos Text";font-weight:400;font-display:swap;src:url(fonts/golos-text-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Golos Text";font-weight:500;font-display:swap;src:url(fonts/golos-text-cyrillic-500-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Golos Text";font-weight:500;font-display:swap;src:url(fonts/golos-text-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Golos Text";font-weight:600;font-display:swap;src:url(fonts/golos-text-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Golos Text";font-weight:600;font-display:swap;src:url(fonts/golos-text-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+:root{--mat:#1d5a50;--line:#2b6b60;--line2:#3a7c70;--panel:#f4f6f5;--ink:#17211f;--mut:#53625e;--rule:#cfd8d5;--hot:#c8481c;--sel:#ffb63d;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{font:15px/1.45 "Golos Text",system-ui,sans-serif;color:var(--ink);background:var(--mat);display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr) 340px;height:100dvh;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+
+/* килимок */
+#mat{overflow:auto;background-color:var(--mat);background-image:linear-gradient(var(--line2) 1px,transparent 1px),linear-gradient(90deg,var(--line2) 1px,transparent 1px),linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px;background-attachment:local;display:flex;flex-direction:column}
+#bar{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;background:var(--mat);color:#fff;border-bottom:1px solid var(--line2)}
+#bar h1{font-size:17px;font-weight:600;margin:0 auto 0 0}
+#bar button{background:transparent;color:#fff;border:1px solid #7fb0a6;border-radius:6px;padding:7px 12px;min-height:38px}
+#bar button:hover{background:var(--line)}
+#bar #add{background:#fff;color:var(--ink);border-color:#fff;font-weight:600}
+#empty{flex:1;display:flex;align-items:center;justify-content:center;padding:24px}
+#drop{display:block;margin:0 auto;background:#fff;color:var(--ink);border:0;border-radius:3px;padding:16px 16px 0;width:min(320px,100%);text-align:center;box-shadow:0 10px 24px #0005}
+#drop .win{display:flex;align-items:center;justify-content:center;aspect-ratio:1;background:#1b2422;color:#fff;font-weight:600;font-size:19px;padding:20px}
+#drop .cap{display:block;font:500 26px/1.1 Caveat,cursive;padding:18px 0 22px}
+#empty p{color:#e3f0ed;margin:18px auto 0;max-width:36ch;text-align:center}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:26px 22px;padding:22px;align-items:end}
+.card{position:relative;min-width:0}
+.pic{display:block;width:100%;padding:0;border:0;background:none;border-radius:3px}
+.pic canvas{display:block;width:100%;height:auto;border-radius:3px;box-shadow:0 5px 14px #0006}
+.card.on .pic{outline:4px solid var(--sel);outline-offset:3px}
+.tools{display:flex;gap:6px;margin-top:10px}
+.tools input{flex:1;min-width:0;background:#ffffff1f;border:1px solid #7fb0a6;color:#fff;border-radius:6px;padding:6px 8px;min-height:38px}
+.tools input::placeholder{color:#d2e5e1}
+.tools button{background:#fff;border:0;border-radius:6px;padding:0 10px;min-height:38px;font-size:14px}
+body.over #mat{box-shadow:inset 0 0 0 6px var(--sel)}
+
+/* панель */
+#panel{background:var(--panel);display:flex;flex-direction:column;min-height:0}
+#scope{padding:14px 18px 10px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+#scope b{font-weight:600}
+.link{background:none;border:0;padding:4px 0;text-decoration:underline;text-underline-offset:3px;color:var(--hot);font-size:14px}
+#tabs{display:flex;border-bottom:1px solid var(--rule);padding:0 10px}
+#tabs button{flex:1;background:none;border:0;border-bottom:3px solid transparent;padding:10px 2px;color:var(--mut);min-height:44px}
+#tabs button[aria-selected=true]{color:var(--ink);border-color:var(--hot);font-weight:600}
+#body{overflow:auto;padding:16px 18px 24px;flex:1}
+.f{margin:0 0 18px}
+.f>span,.f>label{display:block;font-weight:500;margin-bottom:7px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1px solid var(--rule);background:#fff;border-radius:6px;padding:7px 11px;min-height:40px}
+.seg button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:500}
+.sw button{width:40px;padding:0}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--ink)}
+.sw input{width:52px;height:40px;padding:2px;border:1px solid var(--rule);border-radius:6px;background:#fff}
+.sl{display:grid;grid-template-columns:1fr auto;gap:0 8px;margin-bottom:10px}
+.sl output{color:var(--mut);font-variant-numeric:tabular-nums}
+.sl input{grid-column:1/-1;width:100%;height:28px;margin:0;accent-color:var(--hot)}
+.txt,select{width:100%;border:1px solid #9aa8a4;border-radius:6px;background:#fff;padding:9px 10px;min-height:44px}
+.hint{color:var(--mut);font-size:14px;margin:7px 0 0}
+.go{width:100%;background:var(--hot);color:#fff;border:0;border-radius:6px;padding:12px;min-height:48px;font-weight:600}
+.alt{width:100%;background:#fff;border:1px solid #9aa8a4;border-radius:6px;padding:10px;min-height:46px;margin-top:8px}
+button:disabled{opacity:.5;cursor:default}
+
+/* кадрування */
+dialog{border:0;border-radius:8px;padding:16px;background:var(--panel);width:min(480px,calc(100vw - 20px));max-height:calc(100dvh - 20px)}
+dialog::backdrop{background:#0b1f1bcc}
+#cv{display:block;margin:0 auto 12px;max-width:100%;max-height:58dvh;touch-action:none;cursor:grab;box-shadow:0 3px 12px #0004}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row button{flex:1;border:1px solid #9aa8a4;background:#fff;border-radius:6px;min-height:44px;padding:6px 10px}
+.row .ok{background:var(--ink);color:#fff;border-color:var(--ink)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 16px;border-radius:6px;width:max-content;max-width:calc(100vw - 32px);z-index:5}
+#sheet{display:none}
+
+@media(max-width:760px){
+ body{grid-template:minmax(0,1fr) auto/minmax(0,1fr)}
+ #panel{max-height:46dvh;box-shadow:0 -4px 16px #0004;padding-bottom:env(safe-area-inset-bottom)}
+ body.blank #panel{display:none}
+ #scope{padding:8px 14px 2px}
+ #tabs{padding:0 4px}
+ #body{height:210px;flex:none;padding:12px 14px 16px}
+ #grid{grid-template-columns:1fr 1fr;gap:20px 14px;padding:16px 14px}
+ #bar{padding:8px 12px;flex-wrap:nowrap;gap:6px}
+ #bar button{padding:7px 10px;font-size:14px;white-space:nowrap}
+ body:not(.blank) #bar h1{display:none}
+ body:not(.blank) #add{margin-left:auto;order:3}
+ [data-p=save]:not([hidden]){display:flex;flex-direction:column}
+ #save,#print{order:-1}
+ #print{margin:0 0 16px}
+ #save{margin-bottom:8px}
+ #toast{bottom:calc(46dvh + 12px)}
+ .tools input,.txt,select{font-size:16px}
+}
+@media print{
+ @page{size:A4;margin:8mm}
+ html,body{display:block;height:auto;overflow:visible;background:#fff}
+ #mat,#panel,#toast,dialog{display:none!important}
+ #sheet{display:block;font-size:0}
+ #sheet img{display:inline-block;margin:0 3mm 3mm 0;outline:.2mm solid #bbb;outline-offset:-.2mm;break-inside:avoid}
+}
+</style>
+</head>
+<body class="blank">
+<main id="mat">
+  <header id="bar">
+    <h1>Миттєві фото</h1>
+    <button id="all" hidden>Вибрати всі</button>
+    <button id="del" hidden>Прибрати</button>
+    <button id="add">Додати фото</button>
+  </header>
+  <div id="empty"><div>
+    <button id="drop"><span class="win">Виберіть фото або перетягніть їх сюди</span><span class="cap">можна цілу пачку</span></button>
+    <p>Фото обробляються на вашому пристрої й нікуди не надсилаються.</p>
+  </div></div>
+  <div id="grid"></div>
+</main>
+
+<aside id="panel" aria-label="Налаштування">
+  <div id="scope"><b id="who">Усі фото</b><button class="link" id="none" hidden>Зняти вибір</button></div>
+  <div id="tabs" role="tablist">
+    <button role="tab" data-t="frame" aria-selected="true">Рамка</button>
+    <button role="tab" data-t="color" aria-selected="false">Колір</button>
+    <button role="tab" data-t="text" aria-selected="false">Підпис</button>
+    <button role="tab" data-t="save" aria-selected="false">Зберегти</button>
+  </div>
+  <div id="body">
+    <section data-p="frame">
+      <div class="f"><span>Формат</span><div class="seg" id="fmt"></div></div>
+      <div class="f"><span>Колір рамки</span><div class="seg sw" id="paper"></div></div>
+    </section>
+    <section data-p="color" hidden>
+      <div class="f"><span>Готові стилі</span><div class="seg" id="pre"></div></div>
+      <div id="sliders"></div>
+    </section>
+    <section data-p="text" hidden>
+      <div class="f"><label for="cap">Текст підпису</label><input class="txt" id="cap" maxlength="80" placeholder="Напр.: Карпати, {дата}">
+        <div class="seg" style="margin-top:8px"><button data-tok="{дата}">+ дата зйомки</button><button data-tok="{№}">+ номер</button></div>
+        <p class="hint">Дата й номер підставляться для кожного фото окремо.</p></div>
+      <div class="f"><span>Шрифт</span><div class="seg" id="font"></div></div>
+      <div class="f"><span>Колір чорнила</span><div class="seg sw" id="inkc"></div></div>
+    </section>
+    <section data-p="save" hidden>
+      <div class="f"><label for="dpi">Розмір</label><select id="dpi"><option value="300">Звичайний, 300 dpi</option><option value="600">Великий, 600 dpi</option></select></div>
+      <div class="f"><label for="type">Файли</label><select id="type"><option value="image/jpeg">JPG</option><option value="image/png">PNG без втрат</option></select></div>
+      <div class="f"><label for="pack">Як завантажити</label><select id="pack"><option value="zip">Одним ZIP-архівом</option><option value="one">Окремими файлами</option></select></div>
+      <button class="go" id="save">Зберегти</button>
+      <button class="alt" id="print">Друк на A4 у справжньому розмірі</button>
+      <p class="hint">Для друку поставте масштаб 100%. Метадані (геолокація, модель камери) у збережені файли не потрапляють.</p>
+    </section>
+  </div>
+</aside>
+
+<input type="file" id="file" accept="image/*" multiple hidden>
+<dialog id="dlg" aria-label="Кадрування">
+  <canvas id="cv"></canvas>
+  <label class="sl"><span>Масштаб</span><output id="zo"></output><input type="range" id="zoom" min="1" max="4" step="0.01"></label>
+  <div class="row"><button id="prev">Попереднє</button><button id="rot">Повернути на 90°</button><button id="next">Наступне</button><button class="ok" id="ok">Готово</button></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<div id="sheet"></div>
+
+<script>
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const el=(t,o={})=>Object.assign(document.createElement(t),o);
+
+/* Розміри в мм: ширина, висота, вікно (ширина, висота), відступ зверху */
+const FMT={classic:['Класика',88,107,79,79,6],square:['Квадрат',72,86,62,62,6],mini:['Міні',54,86,46,62,8],wide:['Широкий',108,86,99,62,7]};
+const PAPER={'#fdfdfb':'Білий','#f3ead6':'Кремовий','#1c1c1e':'Чорний','#f3c6cf':'Рожевий','#bcd9ea':'Блакитний','#f4d35e':'Жовтий'};
+const INK={auto:'Авто','#22252b':'Чорний','#1f3f94':'Синій','#b3261e':'Червоний','#ffffff':'Білий'};
+const FONT={Caveat:['Від руки',1.25],'Marck Script':['Каліграфія',1.05],'PT Mono':['Машинка',.72],Comfortaa:['Округлий',.78]};
+const SL={exp:['Яскравість',-100],con:['Контраст',-100],sat:['Насиченість',-100],warm:['Теплота',-100],fade:['Вицвітання',0],vig:['Затемнення країв',0],grain:['Зерно',0]};
+const ZERO={exp:0,con:0,sat:0,warm:0,fade:0,vig:0,grain:0};
+const PRE={'Без змін':{},'Плівка':{exp:6,con:-6,sat:-12,warm:16,fade:38,vig:22,grain:18},'Літо':{exp:10,con:4,sat:14,warm:34,fade:20,vig:12,grain:8},'Холод':{exp:4,con:4,sat:-18,warm:-32,fade:28,vig:18,grain:12},'Архів':{exp:4,con:6,sat:-82,warm:36,fade:44,vig:34,grain:30},'Чорно-біле':{con:20,sat:-100,fade:12,vig:22,grain:26}};
+const BASE={fmt:'classic',paper:'#fdfdfb',ink:'auto',font:'Caveat',cap:'',...ZERO};
+
+let photos=[], sel=new Set(), uid=0, busy=false;
+let defs={...BASE};
+try{const s=JSON.parse(localStorage.getItem('instant-frames')||'{}');for(const k in BASE)if(typeof s[k]===typeof BASE[k])defs[k]=s[k];
+  if(!FMT[defs.fmt])defs.fmt='classic';if(!FONT[defs.font])defs.font='Caveat';defs.cap=''}catch(e){}
+const remember=()=>{try{localStorage.setItem('instant-frames',JSON.stringify(defs))}catch(e){}};
+
+let tt;function toast(m,ms=3500){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);if(ms)tt=setTimeout(()=>t.hidden=true,ms)}
+
+/* ---------- завантаження ---------- */
+async function decode(file){
+  const url=URL.createObjectURL(file), im=new Image();
+  try{im.src=url;await im.decode();return im}finally{URL.revokeObjectURL(url)}
+}
+function shrink(im,max){
+  const w=im.naturalWidth,h=im.naturalHeight,k=Math.min(1,max/Math.max(w,h));
+  const c=el('canvas',{width:Math.max(1,Math.round(w*k)),height:Math.max(1,Math.round(h*k))}),x=c.getContext('2d');
+  x.imageSmoothingQuality='high';x.drawImage(im,0,0,c.width,c.height);return c;
+}
+/* Дата зйомки з EXIF (JPEG) */
+async function exifDate(file){
+  try{
+    const b=await file.slice(0,262144).arrayBuffer(),v=new DataView(b);
+    if(v.getUint16(0)!==0xFFD8)return'';
+    let p=2;
+    while(p+10<v.byteLength){
+      const m=v.getUint16(p),len=v.getUint16(p+2);
+      if(m===0xFFE1&&v.getUint32(p+4)===0x45786966){
+        const t=p+10,le=v.getUint16(t)===0x4949,u2=o=>v.getUint16(t+o,le),u4=o=>v.getUint32(t+o,le);
+        const find=(ifd,tag)=>{for(let i=0,n=u2(ifd);i<n;i++){const e=ifd+2+i*12;if(u2(e)===tag)return u4(e+8)}return 0};
+        const str=o=>{let s='';for(let i=0;i<10;i++)s+=String.fromCharCode(v.getUint8(t+o+i));return s};
+        const i0=u4(4),sub=find(i0,0x8769),o=(sub&&find(sub,0x9003))||find(i0,0x0132);
+        const r=o&&/^(\d{4}):(\d\d):(\d\d)/.exec(str(o));
+        return r&&+r[1]?`${r[3]}.${r[2]}.${r[1]}`:'';
+      }
+      if((m&0xFF00)!==0xFF00||m===0xFFDA)break;
+      p+=2+len;
+    }
+  }catch(e){}
+  return'';
+}
+async function addFiles(list){
+  const files=[...list].filter(f=>f.type.startsWith('image/')||/\.(jpe?g|png|webp|avif|gif|heic|heif)$/i.test(f.name));
+  if(!files.length||busy)return;
+  busy=true;let bad=[];
+  for(let i=0;i<files.length;i++){
+    if(files.length>3)toast(`Відкриваю ${i+1} з ${files.length}…`,0);
+    try{
+      const f=files[i],im=await decode(f);
+      const p={id:++uid,file:f,src:shrink(im,640),date:await exifDate(f),s:{...defs},x:0,y:0,z:1,r:0};
+      photos.push(p);makeCard(p);
+    }catch(e){bad.push(files[i].name)}
+  }
+  busy=false;refresh();
+  if(bad.length)toast(`Не вдалося відкрити: ${bad.slice(0,3).join(', ')}${bad.length>3?` та ще ${bad.length-3}`:''}. Формат HEIC спершу збережіть як JPG.`,8000);
+  else toast(`Додано фото: ${files.length}`);
+}
+
+/* ---------- малювання ---------- */
+const noise=(()=>{const c=el('canvas',{width:256,height:256}),x=c.getContext('2d'),d=x.createImageData(256,256);
+  for(let i=0;i<d.data.length;i+=4){d.data[i]=d.data[i+1]=d.data[i+2]=Math.random()*255;d.data[i+3]=255}x.putImageData(d,0,0);return c})();
+
+function tone(x,w,h,s){
+  if(s.exp||s.con||s.sat||s.warm||s.fade){
+    const ex=2**(s.exp/100),c=s.con/100,k=c>=0?1+c*1.2:1+c*.8,f=s.fade/100,wm=s.warm/100;
+    const lut=[.16,.02,-.18].map(g=>{const t=new Uint8ClampedArray(256);for(let i=0;i<256;i++){
+      let v=i*ex*(1+g*wm);v=(v-128)*k+128;v=Math.max(0,Math.min(255,v));t[i]=v*(1-.3*f)+52*f}return t});
+    const [R,G,B]=lut,st=1+s.sat/100,im=x.getImageData(0,0,w,h),d=im.data;
+    const cl=v=>v<0?0:v>255?255:v|0;
+    for(let i=0;i<d.length;i+=4){
+      const r=d[i],g=d[i+1],b=d[i+2],l=.299*r+.587*g+.114*b;
+      d[i]=R[cl(l+(r-l)*st)];d[i+1]=G[cl(l+(g-l)*st)];d[i+2]=B[cl(l+(b-l)*st)];
+    }
+    x.putImageData(im,0,0);
+  }
+  if(s.vig){const r=Math.hypot(w,h)/2,g=x.createRadialGradient(w/2,h/2,r*.45,w/2,h/2,r);
+    g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,`rgba(0,0,0,${s.vig/100*.75})`);x.fillStyle=g;x.fillRect(0,0,w,h)}
+  if(s.grain){x.save();x.globalCompositeOperation='overlay';x.globalAlpha=s.grain/100*.5;
+    const k=Math.max(1,Math.max(w,h)/500);x.scale(k,k);x.fillStyle=x.createPattern(noise,'repeat');x.fillRect(0,0,w/k+1,h/k+1);x.restore()}
+}
+const dark=h=>{const n=parseInt(h.slice(1),16);return .299*(n>>16)+.587*(n>>8&255)+.114*(n&255)<120};
+const caption=p=>p.s.cap.replaceAll('{дата}',p.date).replaceAll('{№}',photos.indexOf(p)+1).trim();
+const slack=(p,w,h,iw,ih)=>{const t=p.r%2,sw=t?h:w,sh=t?w:h,k=Math.max(iw/sw,ih/sh)*p.z;return{k,sx:(sw*k-iw)/2,sy:(sh*k-ih)/2}};
+
+function draw(c,p,src,W){
+  const s=p.s,[,fw,fh,iw0,ih0,top]=FMT[s.fmt],m=W/fw,H=Math.round(fh*m);
+  c.width=W;c.height=H;
+  const x=c.getContext('2d'),iw=Math.round(iw0*m),ih=Math.round(ih0*m),ix=Math.round((W-iw)/2),iy=Math.round(top*m);
+  x.fillStyle=s.paper;x.fillRect(0,0,W,H);
+  const w=src.naturalWidth||src.width,h=src.naturalHeight||src.height;
+  const i=el('canvas',{width:iw,height:ih}),q=i.getContext('2d',{willReadFrequently:true}),a=slack(p,w,h,iw,ih);
+  q.fillStyle='#fff';q.fillRect(0,0,iw,ih);q.imageSmoothingQuality='high';
+  q.translate(iw/2+p.x*a.sx,ih/2+p.y*a.sy);q.rotate(p.r*Math.PI/2);q.scale(a.k,a.k);q.drawImage(src,-w/2,-h/2);
+  q.setTransform(1,0,0,1,0,0);tone(q,iw,ih,s);
+  x.drawImage(i,ix,iy);
+  x.strokeStyle='rgba(0,0,0,.18)';x.lineWidth=Math.max(1,.15*m);x.strokeRect(ix,iy,iw,ih);
+  const t=caption(p);
+  if(t){
+    const y0=iy+ih,room=H-y0;let z=room*.42*FONT[s.font][1];
+    const face=z=>`500 ${z}px "${s.font}",cursive`;
+    x.font=face(z);const tw=x.measureText(t).width;if(tw>iw)z*=iw/tw;
+    x.font=face(z);x.fillStyle=s.ink==='auto'?(dark(s.paper)?'#f6f4ee':'#22252b'):s.ink;
+    x.textAlign='center';x.textBaseline='middle';x.fillText(t,W/2,y0+room*.48);
+  }
+}
+
+const dirty=new Set();let raf=0;
+const seen=new IntersectionObserver(es=>{for(const e of es){const p=photos.find(p=>p.card===e.target);if(!p)continue;p.vis=e.isIntersecting;if(p.vis&&p.stale)mark(p)}},{root:$('#mat'),rootMargin:'300px'});
+function mark(p){p.stale=true;if(p.vis!==false){dirty.add(p);raf||=requestAnimationFrame(flush)}}
+function flush(){raf=0;const t=performance.now();for(const p of dirty){dirty.delete(p);draw(p.cv,p,p.src,420);p.stale=false;if(performance.now()-t>40)break}if(dirty.size)raf=requestAnimationFrame(flush)}
+const markAll=()=>photos.forEach(mark);
+
+/* ---------- картки ---------- */
+function makeCard(p){
+  const d=el('div',{className:'card'}),b=el('button',{className:'pic'}),t=el('div',{className:'tools'});
+  b.setAttribute('aria-label','Вибрати '+p.file.name);
+  p.cv=el('canvas');b.append(p.cv);
+  p.inp=el('input',{value:p.s.cap,placeholder:'Підпис',maxLength:80});p.inp.setAttribute('aria-label','Підпис до '+p.file.name);
+  const c=el('button',{textContent:'Кадр',title:'Кадрування і поворот'});
+  t.append(p.inp,c);d.append(b,t);p.card=d;
+  b.onclick=()=>{sel.has(p.id)?sel.delete(p.id):sel.add(p.id);refresh()};
+  p.inp.oninput=()=>{p.s.cap=p.inp.value;mark(p);sync()};
+  c.onclick=()=>openCrop(p);
+  $('#grid').append(d);$('#empty').hidden=true;document.body.classList.remove('blank');mark(p);seen.observe(d);
+}
+const target=()=>sel.size?photos.filter(p=>sel.has(p.id)):photos;
+const cur=()=>target()[0]?.s||defs;
+function set(o){for(const p of target()){Object.assign(p.s,o);if('cap'in o)p.inp.value=o.cap;mark(p)}
+  if(!sel.size){Object.assign(defs,o);remember()}sync()}
+
+function refresh(){
+  const n=photos.length,k=sel.size;
+  for(const p of photos){const on=sel.has(p.id);p.card.classList.toggle('on',on);p.card.firstChild.setAttribute('aria-pressed',on)}
+  $('#empty').hidden=n>0;document.body.classList.toggle('blank',!n);
+  $('#all').hidden=!n||k===n;$('#del').hidden=!n;$('#none').hidden=!k;
+  $('#del').textContent=k?`Прибрати (${k})`:'Прибрати всі';
+  $('#who').textContent=k?`Вибрано: ${k} з ${n}`:n?`Усі фото: ${n}`:'Для всіх фото';
+  $('#save').textContent=k?`Зберегти вибрані: ${k}`:n?`Зберегти всі: ${n}`:'Зберегти';
+  $('#save').disabled=$('#print').disabled=!n;
+  sync();
+}
+/* ---------- панель ---------- */
+const press=(box,v)=>$$(box+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+function choices(box,map,key,sw){for(const v in map){const n=Array.isArray(map[v])?map[v][0]:map[v],b=el('button',{title:n});b.dataset.v=v;
+  if(sw&&v!=='auto'){b.style.background=v;b.setAttribute('aria-label',n)}else{b.textContent=n;if(sw){b.style.width='auto';b.style.padding='7px 11px'}}
+  if(key==='font')b.style.fontFamily=`"${v}",cursive`;
+  b.onclick=()=>set({[key]:v});$(box).append(b)}}
+choices('#fmt',FMT,'fmt');choices('#paper',PAPER,'paper',1);choices('#font',FONT,'font');choices('#inkc',INK,'ink',1);
+const own=el('input',{type:'color',title:'Свій колір'});own.setAttribute('aria-label','Свій колір рамки');own.oninput=()=>set({paper:own.value});$('#paper').append(own);
+for(const k in PRE){const b=el('button',{textContent:k});b.dataset.v=k;b.onclick=()=>set({...ZERO,...PRE[k]});$('#pre').append(b)}
+for(const k in SL){const l=el('label',{className:'sl'}),i=el('input',{type:'range',min:SL[k][1],max:100,id:'s-'+k});
+  l.append(el('span',{textContent:SL[k][0]}),el('output'),i);i.oninput=()=>set({[k]:+i.value});i.ondblclick=()=>set({[k]:0});$('#sliders').append(l)}
+function sync(){
+  const s=cur();press('#fmt',s.fmt);press('#paper',s.paper);press('#font',s.font);press('#inkc',s.ink);own.value=s.paper;
+  press('#pre',Object.keys(PRE).find(n=>Object.keys(ZERO).every(k=>s[k]===(PRE[n][k]||0))));
+  for(const k in SL){const i=$('#s-'+k);i.value=s[k];i.previousSibling.value=s[k]}
+  if(document.activeElement!==$('#cap'))$('#cap').value=s.cap;
+}
+$('#cap').oninput=e=>set({cap:e.target.value});
+$$('[data-tok]').forEach(b=>b.onclick=()=>{const v=(cur().cap+' '+b.dataset.tok).trim();$('#cap').value=v;set({cap:v});
+  if(b.dataset.tok==='{дата}'){const n=target().filter(p=>!p.date).length;if(n)toast(`Без дати зйомки у файлі: ${n}. Для них підставиться порожнє місце.`,5000)}});
+$$('#tabs button').forEach(b=>b.onclick=()=>{$$('#tabs button').forEach(o=>o.setAttribute('aria-selected',o===b));$$('[data-p]').forEach(s=>s.hidden=s.dataset.p!==b.dataset.t);$('#body').scrollTop=0});
+
+$('#add').onclick=$('#drop').onclick=()=>$('#file').click();
+$('#file').onchange=async e=>{const f=[...e.target.files];e.target.value='';await addFiles(f)};
+$('#all').onclick=()=>{photos.forEach(p=>sel.add(p.id));refresh()};
+$('#none').onclick=()=>{sel.clear();refresh()};
+$('#del').onclick=()=>{if(busy)return;const t=target();if(!sel.size&&!confirm(`Прибрати всі фото (${t.length})? Оригінали на пристрої залишаться.`))return;
+  for(const p of t){seen.unobserve(p.card);p.card.remove();dirty.delete(p)}photos=photos.filter(p=>!t.includes(p));sel.clear();markAll();refresh()};
+let over=0;const hasF=e=>e.dataTransfer?.types.includes('Files');
+addEventListener('dragenter',e=>{if(hasF(e)){over++;document.body.classList.add('over')}});
+addEventListener('dragleave',e=>{if(hasF(e)&&--over<=0){over=0;document.body.classList.remove('over')}});
+addEventListener('dragover',e=>e.preventDefault());
+addEventListener('drop',e=>{e.preventDefault();over=0;document.body.classList.remove('over');addFiles(e.dataTransfer.files)});
+addEventListener('paste',e=>{if(e.clipboardData?.files.length)addFiles(e.clipboardData.files)});
+addEventListener('beforeunload',e=>{if(photos.length)e.preventDefault()});
+
+/* ---------- кадрування ---------- */
+let cp,csrc;const ptr=new Map();
+const paint=()=>{draw($('#cv'),cp,csrc,720);$('#zoom').value=cp.z;$('#zo').value=Math.round(cp.z*100)+'%'};
+async function openCrop(p){
+  cp=p;csrc=p.src;if(!$('#dlg').open)$('#dlg').showModal();paint();
+  const i=photos.indexOf(p);$('#prev').disabled=i<1;$('#next').disabled=i>=photos.length-1;
+  try{const big=shrink(await decode(p.file),1600);if(cp===p){csrc=big;paint()}}catch(e){}
+}
+const step=d=>{mark(cp);openCrop(photos[photos.indexOf(cp)+d])};
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+$('#ok').onclick=()=>$('#dlg').close();
+$('#dlg').onclose=()=>{mark(cp);csrc=null;ptr.clear()};
+$('#rot').onclick=()=>{cp.r=(cp.r+1)%4;cp.x=cp.y=0;paint()};
+$('#zoom').oninput=e=>{cp.z=+e.target.value;paint()};
+const cv=$('#cv'),lim=v=>Math.max(-1,Math.min(1,v)),gap=()=>{const[a,b]=[...ptr.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,{x:e.clientX,y:e.clientY})};
+cv.onpointermove=e=>{
+  const o=ptr.get(e.pointerId);if(!o)return;
+  const was=ptr.size===2?gap():0,dx=e.clientX-o.x,dy=e.clientY-o.y;ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(was)cp.z=Math.max(1,Math.min(4,cp.z*gap()/was));
+  else{const f=FMT[cp.s.fmt],m=cv.clientWidth/f[1],a=slack(cp,csrc.width,csrc.height,f[3]*m,f[4]*m);
+    if(a.sx>.5)cp.x=lim(cp.x+dx/a.sx);if(a.sy>.5)cp.y=lim(cp.y+dy/a.sy)}
+  paint();
+};
+cv.onpointerup=cv.onpointercancel=e=>ptr.delete(e.pointerId);
+cv.addEventListener('wheel',e=>{e.preventDefault();cp.z=Math.max(1,Math.min(4,cp.z*(e.deltaY<0?1.06:.94)));paint()},{passive:false});
+
+/* ---------- збереження ---------- */
+const CRC=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^n>>>1:n>>>1;return n>>>0});
+const crc=u=>{let c=-1;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^c>>>8;return~c>>>0};
+/* ZIP без стиснення: фото вже стиснені */
+async function zip(files){
+  const parts=[],dir=[];let off=0,dl=0;const D=new Date(),tm=D.getHours()<<11|D.getMinutes()<<5|D.getSeconds()>>1,dt=(D.getFullYear()-1980)<<9|(D.getMonth()+1)<<5|D.getDate();
+  for(const f of files){
+    const n=new TextEncoder().encode(f.name),sum=crc(new Uint8Array(await f.blob.arrayBuffer()));
+    const head=(c)=>{const h=new DataView(new ArrayBuffer(c?46:30));let p=0;const w2=v=>{h.setUint16(p,v,true);p+=2},w4=v=>{h.setUint32(p,v,true);p+=4};
+      w4(c?0x02014b50:0x04034b50);if(c)w2(20);w2(20);w2(0x800);w2(0);w2(tm);w2(dt);w4(sum);w4(f.blob.size);w4(f.blob.size);w2(n.length);w2(0);
+      if(c){w2(0);w2(0);w2(0);w4(0);w4(off)}return h.buffer};
+    dir.push(head(1),n);dl+=46+n.length;parts.push(head(0),n,f.blob);off+=30+n.length+f.blob.size;
+  }
+  const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,dl,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...dir,e.buffer],{type:'application/zip'});
+}
+const fonts=l=>Promise.race([Promise.all([...new Set(l.map(p=>p.s.font))].map(f=>document.fonts.load(`500 40px "${f}"`,'Аіїєґ A1'))),new Promise(r=>setTimeout(r,4000))]).catch(()=>{});
+async function full(p,dpi,type){
+  const im=await decode(p.file),c=el('canvas');draw(c,p,im,Math.round(FMT[p.s.fmt][1]/25.4*dpi));
+  const b=await new Promise(r=>c.toBlob(r,type,.93));c.width=c.height=0;if(!b)throw Error('Недостатньо памʼяті');return b;
+}
+function download(b,n){const a=el('a',{href:URL.createObjectURL(b),download:n});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+async function run(job){
+  if(busy)return;busy=true;$('#save').disabled=$('#print').disabled=true;
+  try{await fonts(target());await job([...target()])}catch(e){toast(`Не вийшло: ${e.message}. Спробуйте менший розмір або менше фото за раз.`,8000)}
+  busy=false;refresh();
+}
+$('#save').onclick=()=>run(async list=>{
+  const type=$('#type').value,ext=type==='image/png'?'png':'jpg',dpi=+$('#dpi').value,one=$('#pack').value==='one'||list.length===1,used=new Set(),out=[];
+  for(let i=0;i<list.length;i++){
+    toast(`Готую ${i+1} з ${list.length}…`,0);
+    const base=list[i].file.name.replace(/\.[^.]+$/,'').replace(/[\\/:*?"<>|]/g,'_')||'foto';let n=base,k=2;
+    while(used.has(n.toLowerCase()))n=`${base}-${k++}`;used.add(n.toLowerCase());
+    const f={name:`${n}_ramka.${ext}`,blob:await full(list[i],dpi,type)};
+    if(one){download(f.blob,f.name);await new Promise(r=>setTimeout(r,350))}else out.push(f);
+  }
+  if(!one)download(await zip(out),'foto_v_ramkakh.zip');
+  toast(`Збережено фото: ${list.length}`);
+});
+const clearSheet=()=>{$$('#sheet img').forEach(i=>URL.revokeObjectURL(i.src));$('#sheet').replaceChildren()};
+$('#print').onclick=()=>run(async list=>{
+  clearSheet();
+  for(let i=0;i<list.length;i++){
+    toast(`Готую до друку ${i+1} з ${list.length}…`,0);
+    const p=list[i],f=FMT[p.s.fmt],im=el('img',{src:URL.createObjectURL(await full(p,300,'image/jpeg')),alt:''});
+    im.style.width=f[1]+'mm';im.style.height=f[2]+'mm';$('#sheet').append(im);await im.decode();
+  }
+  toast('Готово до друку');print();
+});
+
+document.fonts.ready.then(()=>fonts(Object.keys(FONT).map(font=>({s:{font}})))).then(markAll);
+refresh();
+</script>
+</body>
+</html>
